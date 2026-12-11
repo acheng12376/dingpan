@@ -1,0 +1,12 @@
+name: 测试发送
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 发测试消息到测试群
+        run: |
+          curl -s -X POST "https://api.safew.bot/bot15458643:3MQPNuHvhbFiMfqZMQaYBoB0r0rToPGE3cE/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d '{"chat_id":10000932930,"text":"【测试】自动盯盘链路验证\n收到这条说明 GitHub 自动盯盘可以正常发到群里。"}'
