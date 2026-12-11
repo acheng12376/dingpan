@@ -1,0 +1,40 @@
+name: 盯盘
+
+# 每分钟触发一次（UTC 时间，*: 任意分钟都跑，等同于每分钟）
+on:
+  schedule:
+    - cron: '* * * * *'
+  workflow_dispatch:  # 允许在网页上手动点“运行”测试
+
+# 需要写权限，才能把 orders.json 的状态变更提交回仓库
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install requests
+
+      - name: 运行盯盘
+        run: python monitor.py
+
+      - name: 提交状态变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet orders.json; then
+            git add orders.json
+            git commit -m "更新盯盘状态 $(date -u +%F' '%H:%M)"
+            git push
+          fi
