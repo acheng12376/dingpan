@@ -108,5 +108,115 @@
       "tp_pre": false,
       "exit": false
     }
+  },
+  {
+    "name": "ETH备用压力",
+    "code": "E3",
+    "symbol": "ETH_USDT",
+    "side": "short",
+    "entry": 1533,
+    "stop": 1548,
+    "tp": [
+      1515,
+      1508
+    ],
+    "alert_no": 3,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 2,
+    "tp_pre_offset": 4,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  },
+  {
+    "name": "ETH备用支撑",
+    "code": "E4",
+    "symbol": "ETH_USDT",
+    "side": "long",
+    "entry": 1364,
+    "stop": 1349,
+    "tp": [
+      1382,
+      1389
+    ],
+    "alert_no": 4,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 2,
+    "tp_pre_offset": 4,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  },
+  {
+    "name": "BTC备用压力",
+    "code": "B3",
+    "symbol": "BTC_USDT",
+    "side": "short",
+    "entry": 49778,
+    "stop": 50228,
+    "tp": [
+      49278,
+      48978
+    ],
+    "alert_no": 7,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 50,
+    "tp_pre_offset": 100,
+    "tp_pre_style": "point",
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  },
+  {
+    "name": "BTC备用支撑",
+    "code": "B4",
+    "symbol": "BTC_USDT",
+    "side": "long",
+    "entry": 43387,
+    "stop": 42937,
+    "tp": [
+      43887,
+      44187
+    ],
+    "alert_no": 8,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 50,
+    "tp_pre_offset": 100,
+    "tp_pre_style": "point",
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
   }
 ]
