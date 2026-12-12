@@ -1,30 +1,112 @@
 [
   {
-    "name": "ETH空", "code": "E1", "symbol": "ETH_USDT", "side": "short",
-    "entry": 1483, "stop": 1498, "tp": [1465, 1458], "alert_no": 1,
-    "chats": ["test", "mute"], "notify_entry": true,
-    "pre_offset": 2, "tp_pre_offset": 4,
-    "sent": {"pre5": false, "pre2": false, "entry": false, "tp_pre": false, "exit": false}
+    "name": "ETH空",
+    "code": "E1",
+    "symbol": "ETH_USDT",
+    "side": "short",
+    "entry": 1487,
+    "stop": 1502,
+    "tp": [
+      1469,
+      1462
+    ],
+    "alert_no": 1,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 2,
+    "tp_pre_offset": 4,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
   },
   {
-    "name": "ETH多", "code": "E2", "symbol": "ETH_USDT", "side": "long",
-    "entry": 1388, "stop": 1373, "tp": [1406, 1413], "alert_no": 2,
-    "chats": ["test", "mute"], "notify_entry": true,
-    "pre_offset": 2, "tp_pre_offset": 4,
-    "sent": {"pre5": false, "pre2": false, "entry": false, "tp_pre": false, "exit": false}
+    "name": "ETH多",
+    "code": "E2",
+    "symbol": "ETH_USDT",
+    "side": "long",
+    "entry": 1401,
+    "stop": 1386,
+    "tp": [
+      1419,
+      1426
+    ],
+    "alert_no": 2,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 2,
+    "tp_pre_offset": 4,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
   },
   {
-    "name": "BTC空", "code": "B1", "symbol": "BTC_USDT", "side": "short",
-    "entry": 47957, "stop": 48407, "tp": [47457, 47157], "alert_no": 5,
-    "chats": ["test", "mute"], "notify_entry": true,
-    "pre_offset": 50, "tp_pre_offset": 100, "tp_pre_style": "point",
-    "sent": {"pre5": false, "pre2": false, "entry": false, "tp_pre": false, "exit": false}
+    "name": "BTC空",
+    "code": "B1",
+    "symbol": "BTC_USDT",
+    "side": "short",
+    "entry": 48505,
+    "stop": 48955,
+    "tp": [
+      48005,
+      47705
+    ],
+    "alert_no": 5,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 50,
+    "tp_pre_offset": 100,
+    "tp_pre_style": "point",
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
   },
   {
-    "name": "BTC多", "code": "B2", "symbol": "BTC_USDT", "side": "long",
-    "entry": 44880, "stop": 44430, "tp": [45380, 45680], "alert_no": 6,
-    "chats": ["test", "mute"], "notify_entry": true,
-    "pre_offset": 50, "tp_pre_offset": 100, "tp_pre_style": "point",
-    "sent": {"pre5": false, "pre2": false, "entry": false, "tp_pre": false, "exit": false}
+    "name": "BTC多",
+    "code": "B2",
+    "symbol": "BTC_USDT",
+    "side": "long",
+    "entry": 45198,
+    "stop": 44748,
+    "tp": [
+      45698,
+      45998
+    ],
+    "alert_no": 6,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 50,
+    "tp_pre_offset": 100,
+    "tp_pre_style": "point",
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
   }
 ]
