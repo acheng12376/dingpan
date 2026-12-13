@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(BASE, "orders.json")
 
-BOT_TOKEN = "15458643:3MQPNuHvhbFiMfqZMQaYBoB0r0rToPGE3cE"
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 API_BASE = "https://api.safew.bot/bot"
 CHATS = {"test": 10000932930, "mute": 10000846411}
 GATE_TICKER = "https://api.gateio.ws/api/v4/futures/usdt/tickers"
