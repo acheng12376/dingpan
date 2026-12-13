@@ -1,12 +1,10 @@
 name: 盯盘
 
-# 每分钟触发一次（UTC 时间，*: 任意分钟都跑，等同于每分钟）
+# 不再用 GitHub 自带定时（高峰期会延迟到每小时一次）。
+# 改由 cron-job.org 每分钟调用 workflow_dispatch 即时触发。
 on:
-  schedule:
-    - cron: '* * * * *'
-  workflow_dispatch:  # 允许在网页上手动点“运行”测试
+  workflow_dispatch:
 
-# 需要写权限，才能把 orders.json 的状态变更提交回仓库
 permissions:
   contents: write
 
@@ -27,6 +25,8 @@ jobs:
         run: pip install requests
 
       - name: 运行盯盘
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: python monitor.py
 
       - name: 提交状态变更
