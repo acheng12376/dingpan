@@ -5,10 +5,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: 发测试消息到测试群
+      - name: 发模拟提醒到测试群
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
           curl -s -X POST "https://api.safew.bot/bot${BOT_TOKEN}/sendMessage" \
-            -H "Content-Type: application/json" \
-            -d '{"chat_id":10000932930,"text":"【测试】自动盯盘链路验证\n收到这条说明 GitHub 可以正常发到测试群。"}'
+            -H "Content-Type: application/json" -d '{"chat_id": 10000932930, "text": "单2️⃣  快到点位\nETH 1403｜差2点（附近可以分批买进）\n\n（模拟测试，非真实行情）"}'
+          curl -s -X POST "https://api.safew.bot/bot${BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" -d '{"chat_id": 10000932930, "text": "单6️⃣  快到目标位置\nBTC 45300｜快到目标位置（大家注意分批出局）\n\n（模拟测试，非真实行情）"}'
