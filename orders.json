@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1487,
-    "stop": 1502,
+    "entry": 1503,
+    "stop": 1518,
     "tp": [
-      1469,
-      1462
+      1485,
+      1478
     ],
     "alert_no": 1,
     "chats": [
@@ -19,24 +19,23 @@
     "pre_offset": 2,
     "tp_pre_offset": 4,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1487.91
+    }
   },
   {
     "name": "ETH多",
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1401,
-    "stop": 1386,
+    "entry": 1458,
+    "stop": 1443,
     "tp": [
-      1419,
-      1426
+      1476,
+      1483
     ],
     "alert_no": 2,
     "chats": [
@@ -52,19 +51,18 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1487.99
+    }
   },
   {
     "name": "BTC空",
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 48505,
-    "stop": 48955,
+    "entry": 48408,
+    "stop": 48858,
     "tp": [
-      48005,
-      47705
+      47908,
+      47608
     ],
     "alert_no": 5,
     "chats": [
@@ -76,24 +74,23 @@
     "tp_pre_offset": 100,
     "tp_pre_style": "point",
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 48463.3
+    }
   },
   {
     "name": "BTC多",
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 45198,
-    "stop": 44748,
+    "entry": 47180,
+    "stop": 46730,
     "tp": [
-      45698,
-      45998
+      47680,
+      47980
     ],
     "alert_no": 6,
     "chats": [
@@ -110,7 +107,6 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 48463.3
+    }
   }
 ]
