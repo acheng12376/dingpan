@@ -1,8 +1,10 @@
 name: 盯盘
 
-# 不再用 GitHub 自带定时（高峰期会延迟到每小时一次）。
-# 改由 cron-job.org 每分钟调用 workflow_dispatch 即时触发。
+# 仓库已改为公开（无限免费额度），恢复 GitHub 自带每分钟定时，
+# 不再依赖外部 cron-job。workflow_dispatch 保留供手动测试。
 on:
+  schedule:
+    - cron: '* * * * *'
   workflow_dispatch:
 
 permissions:
