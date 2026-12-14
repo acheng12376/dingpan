@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1503,
-    "stop": 1518,
+    "entry": 1508,
+    "stop": 1523,
     "tp": [
-      1485,
-      1478
+      1490,
+      1483
     ],
     "alert_no": 1,
     "chats": [
@@ -31,11 +31,11 @@
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1458,
-    "stop": 1443,
+    "entry": 1447,
+    "stop": 1432,
     "tp": [
-      1476,
-      1483
+      1465,
+      1472
     ],
     "alert_no": 2,
     "chats": [
@@ -58,11 +58,11 @@
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 48408,
-    "stop": 48858,
+    "entry": 48960,
+    "stop": 49410,
     "tp": [
-      47908,
-      47608
+      48460,
+      48160
     ],
     "alert_no": 5,
     "chats": [
@@ -86,11 +86,11 @@
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 47180,
-    "stop": 46730,
+    "entry": 46468,
+    "stop": 46018,
     "tp": [
-      47680,
-      47980
+      46968,
+      47268
     ],
     "alert_no": 6,
     "chats": [
