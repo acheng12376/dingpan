@@ -5,6 +5,10 @@ name: 盯盘
 on:
   workflow_dispatch:
 
+concurrency:
+  group: dingpan-monitor
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -36,5 +40,8 @@ jobs:
           if ! git diff --quiet orders.json; then
             git add orders.json
             git commit -m "更新盯盘状态 $(date -u +%F' '%H:%M)"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 2
+            done
           fi
