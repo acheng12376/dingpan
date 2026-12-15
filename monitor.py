@@ -98,8 +98,9 @@ def build_msg(o, key, price):
     no = NO_EMOJI.get(o.get("alert_no"), "")
     if key == "pre5":
         diff = abs(price - entry)
-        title = ("单%s  快到点位" % no) if no else "快到点位"
-        return "%s\n%s %s｜差%.0f点（附近可以分批买进）" % (title, sym, fmt(price), diff)
+        near = "2" if sym == "ETH" else "50"
+        title = ("单%s  快到点位%s" % (no, fmt(price))) if no else ("快到点位%s" % fmt(price))
+        return "%s\n差%.0f点（附近%s可以分批买进）激进可提前" % (title, diff, near)
     if key == "tp_pre":
         title = ("单%s  快到目标位置" % no) if no else "快到目标位置"
         if o.get("tp_pre_style") == "point":
