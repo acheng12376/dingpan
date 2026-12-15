@@ -57,11 +57,17 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
     "cum_high": 1405.97,
-    "cum_low": 1382.57,
-    "last_price": 1383.99
+    "cum_low": 1377.37,
+    "last_price": 1377.38,
+    "closed": {
+      "at": "2026-12-15 23:05:28",
+      "price": 1377.37,
+      "result": "止损",
+      "reason": "exit_sl_silent"
+    }
   },
   {
     "name": "BTC空",
