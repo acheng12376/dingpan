@@ -54,7 +54,8 @@ def fetch(symbol="ETH_USDT"):
     except Exception as e:
         print("ticker失败:", e)
     try:
-        r2 = requests.get(GATE_KLINE, params={"contract": symbol, "interval": "1m", "limit": 2}, timeout=10)
+        # 取近 3 根 1 分钟 K 线（约 2-3 分钟窗口）：价格在点位附近前后差 1-2 分钟的波动也能捕捉，播报不必卡准某一分钟
+        r2 = requests.get(GATE_KLINE, params={"contract": symbol, "interval": "1m", "limit": 3}, timeout=10)
         r2.raise_for_status()
         ks = r2.json()
         if ks:
