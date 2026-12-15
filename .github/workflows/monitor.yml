@@ -1,10 +1,8 @@
 name: 盯盘
 
-# 仓库已改为公开（无限免费额度），恢复 GitHub 自带每分钟定时，
-# 不再依赖外部 cron-job。workflow_dispatch 保留供手动测试。
+# 定时由 cron-job.org 每分钟 POST 触发 workflow_dispatch。
+# GitHub 自带 schedule 不稳定（延迟甚至断更），已停用。
 on:
-  schedule:
-    - cron: '* * * * *'
   workflow_dispatch:
 
 permissions:
