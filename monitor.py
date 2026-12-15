@@ -123,17 +123,18 @@ def process(o, last, low, high):
     probe_tp = high if side == "long" else low
 
     pre_off = o.get("pre_offset", 5)
-    near5 = abs(last - entry) <= pre_off
+    probe_entry = high if side == "short" else low
+    near5 = (probe_entry >= entry - pre_off) if side == "short" else (probe_entry <= entry + pre_off)
     alert_count = (1 if sent.get("pre5") else 0) + (1 if sent.get("tp_pre") else 0)
     if alert_count < 2 and not sent["pre5"] and not sent["tp_pre"] and near5 and o.get("notify_entry", True):
-        msgs.append("pre5")
+        msgs.append(("pre5", probe_entry))
 
-    entered_hit = (last >= entry - 2) if side == "short" else (last <= entry + 2)
+    entered_hit = (probe_entry >= entry - 2) if side == "short" else (probe_entry <= entry + 2)
     if entered_hit and not sent["entry"]:
-        if (o.get("notify_entry", True) and not sent["pre5"] and "pre5" not in msgs
-                and abs(last - entry) <= pre_off):
-            msgs.append("pre5")
-        msgs.append("_entry_silent")
+        if (alert_count < 2 and o.get("notify_entry", True) and not sent["pre5"]
+                and "pre5" not in [m[0] for m in msgs]):
+            msgs.append(("pre5", probe_entry))
+        msgs.append(("_entry_silent", last))
 
     entered = sent["entry"] or sent["pre5"]
     if not entered and not o.get("notify_entry", True):
@@ -147,7 +148,7 @@ def process(o, last, low, high):
     sl_hit = (probe_stop <= stop) if side == "long" else (probe_stop >= stop)
 
     if entered and not sent["tp_pre"] and alert_count < 2 and any(probe_tp >= p if side == "long" else probe_tp <= p for p in tp_pres):
-        msgs.append("tp_pre")
+        msgs.append(("tp_pre", last))
 
     if entered and not sent["exit"] and (tp_hit or sl_hit):
         key = "exit_sl" if sl_hit else "exit_tp"
@@ -172,12 +173,12 @@ def main():
         low = low if low is not None else last
         high = high if high is not None else last
         msgs = process(o, last, low, high)
-        for k in msgs:
+        for k, p in msgs:
             if k == "_entry_silent":
                 o["sent"]["entry"] = True
                 changed = True
                 continue
-            ok = send_order(o, build_msg(o, k, last))
+            ok = send_order(o, build_msg(o, k, p))
             if ok:
                 o["sent"][k] = True
                 changed = True
