@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1392,
-    "stop": 1407,
+    "entry": 1407,
+    "stop": 1422,
     "tp": [
-      1374,
-      1367
+      1389,
+      1382
     ],
     "alert_no": 1,
     "chats": [
@@ -18,18 +18,11 @@
     "pre_offset": 5,
     "tp_pre_offset": 4,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true
-    },
-    "last_price": 1392.6,
-    "closed": {
-      "at": "2026-12-15 20:39:55",
-      "price": 1411.86,
-      "result": "止损",
-      "reason": "exit_sl_silent_插针补判"
+      "exit": false
     }
   },
   {
@@ -37,11 +30,11 @@
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1368,
-    "stop": 1353,
+    "entry": 1393,
+    "stop": 1378,
     "tp": [
-      1386,
-      1393
+      1411,
+      1420
     ],
     "alert_no": 2,
     "chats": [
@@ -56,21 +49,18 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1401.77,
-    "cum_high": 1403.1,
-    "cum_low": 1398.1
+    }
   },
   {
     "name": "BTC空",
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 45582,
-    "stop": 46032,
+    "entry": 45966,
+    "stop": 46416,
     "tp": [
-      45082,
-      44782
+      45466,
+      45166
     ],
     "alert_no": 5,
     "chats": [
@@ -81,18 +71,11 @@
     "tp_pre_offset": 100,
     "tp_pre_style": "point",
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true
-    },
-    "last_price": 45546.5,
-    "closed": {
-      "at": "2026-12-15 20:39:55",
-      "price": 46162.5,
-      "result": "止损",
-      "reason": "exit_sl_silent_插针补判"
+      "exit": false
     }
   },
   {
@@ -100,11 +83,11 @@
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 44939,
-    "stop": 44489,
+    "entry": 45343,
+    "stop": 44893,
     "tp": [
-      45439,
-      45739
+      45843,
+      46143
     ],
     "alert_no": 6,
     "chats": [
@@ -120,9 +103,6 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 45833.5,
-    "cum_high": 45872.2,
-    "cum_low": 45669.2
+    }
   }
 ]
