@@ -24,7 +24,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1377.89
+    "last_price": 1380.12
   },
   {
     "name": "ETH多",
@@ -51,7 +51,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1377.9
+    "last_price": 1379.88
   },
   {
     "name": "BTC空",
@@ -75,11 +75,11 @@
     "sent": {
       "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 45030.2
+    "last_price": 45085.8
   },
   {
     "name": "BTC多",
@@ -107,6 +107,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 45030.2
+    "last_price": 45085.8
   }
 ]
