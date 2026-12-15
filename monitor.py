@@ -100,7 +100,7 @@ def build_msg(o, key, price):
         diff = abs(price - entry)
         near = "2" if sym == "ETH" else "50"
         title = ("单%s  快到点位%s" % (no, fmt(price))) if no else ("快到点位%s" % fmt(price))
-        return "%s\n差%.0f点（附近%s可以分批买进）激进可提前" % (title, diff, near)
+        return "%s\n差%.0f点（附近%s可以分批买进）激进可提前买入" % (title, diff, near)
     if key == "tp_pre":
         title = ("单%s  快到目标位置" % no) if no else "快到目标位置"
         if o.get("tp_pre_style") == "point":
