@@ -102,11 +102,11 @@ def build_msg(o, key, price):
         near = "2" if sym == "ETH" else "50"
         title = ("单%s  现价%s快到进场点位" % (no, fmt(price))) if no else ("现价%s快到进场点位" % fmt(price))
         return "%s\n差%.0f点（附近%s可以分批买进）激进可提前买入" % (title, diff, near)
-    if key == "tp_pre":
-        title = ("单%s  快到目标位置" % no) if no else "快到目标位置"
-        if o.get("tp_pre_style") == "point":
-            return "%s\n%s %s｜快到目标位置（大家注意分批出局）" % (title, sym, fmt(price))
-        return "%s\n%s %s｜快到目标位置（大家注意分批出局）\n\n本单不再提醒" % (title, sym, fmt(price))
+    if key in ("exit_tp", "exit_sl"):
+        won = key == "exit_tp"
+        word = "止盈" if won else "止损"
+        title = ("单%s  已%s" % (no, word)) if no else ("已" + word)
+        return "%s\n%s %s｜%s出局" % (title, sym, fmt(price), word)
     return ""
 
 
@@ -115,8 +115,6 @@ def process(o, last, low, high):
     entry = o["entry"]
     stop = o["stop"]
     tps = o["tp"]
-    pre_offset_tp = o.get("tp_pre_offset", 4)
-    tp_pres = [t - pre_offset_tp if side == "long" else t + pre_offset_tp for t in tps]
     sent = o["sent"]
     msgs = []
 
@@ -132,14 +130,15 @@ def process(o, last, low, high):
     pre_off = o.get("pre_offset", 5)
     probe_entry = high if side == "short" else low
     near5 = (probe_entry >= entry - pre_off) if side == "short" else (probe_entry <= entry + pre_off)
-    alert_count = (1 if sent.get("pre5") else 0) + (1 if sent.get("tp_pre") else 0)
-    if alert_count < 2 and not sent["pre5"] and not sent["tp_pre"] and near5 and o.get("notify_entry", True):
+    # 每单最多两条：进场 pre5 + 出局（exit_tp / exit_sl）
+    alert_count = (1 if sent.get("pre5") else 0) + (1 if sent.get("exit") else 0)
+    if alert_count < 2 and not sent["pre5"] and not sent["exit"] and near5 and o.get("notify_entry", True):
         msgs.append(("pre5", probe_entry))
 
     entered_hit = (probe_entry >= entry - 2) if side == "short" else (probe_entry <= entry + 2)
     if entered_hit and not sent["entry"]:
         if (alert_count < 2 and o.get("notify_entry", True) and not sent["pre5"]
-                and "pre5" not in [m[0] for m in msgs]):
+                and not sent["exit"] and "pre5" not in [m[0] for m in msgs]):
             msgs.append(("pre5", probe_entry))
         msgs.append(("_entry_silent", last))
 
@@ -154,15 +153,14 @@ def process(o, last, low, high):
     tp_hit = any(probe_tp >= t if side == "long" else probe_tp <= t for t in tps)
     sl_hit = (probe_stop <= stop) if side == "long" else (probe_stop >= stop)
 
-    if entered and not sent["tp_pre"] and alert_count < 2 and any(probe_tp >= p if side == "long" else probe_tp <= p for p in tp_pres):
-        msgs.append(("tp_pre", last))
-
     if entered and not sent["exit"] and (tp_hit or sl_hit):
         key = "exit_sl" if sl_hit else "exit_tp"
         exit_price = probe_stop if sl_hit else probe_tp
         sent["exit"] = True
         o["closed"] = {"at": now_cn(), "price": exit_price,
-                       "result": "止损" if sl_hit else "止盈", "reason": key + "_silent"}
+                       "result": "止损" if sl_hit else "止盈", "reason": key}
+        # 出局也发一条提醒（止盈/止损），与进场提醒合计每单最多两条
+        msgs.append((key, exit_price))
     return msgs
 
 
