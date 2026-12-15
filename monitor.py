@@ -123,7 +123,8 @@ def process(o, last, low, high):
 
     pre_off = o.get("pre_offset", 5)
     near5 = abs(last - entry) <= pre_off
-    if not sent["pre5"] and near5 and o.get("notify_entry", True):
+    alert_count = (1 if sent.get("pre5") else 0) + (1 if sent.get("tp_pre") else 0)
+    if alert_count < 2 and not sent["pre5"] and not sent["tp_pre"] and near5 and o.get("notify_entry", True):
         msgs.append("pre5")
 
     entered_hit = (last >= entry - 2) if side == "short" else (last <= entry + 2)
@@ -144,7 +145,7 @@ def process(o, last, low, high):
     tp_hit = any(probe_tp >= t if side == "long" else probe_tp <= t for t in tps)
     sl_hit = (probe_stop <= stop) if side == "long" else (probe_stop >= stop)
 
-    if entered and not sent["tp_pre"] and any(probe_tp >= p if side == "long" else probe_tp <= p for p in tp_pres):
+    if entered and not sent["tp_pre"] and alert_count < 2 and any(probe_tp >= p if side == "long" else probe_tp <= p for p in tp_pres):
         msgs.append("tp_pre")
 
     if entered and not sent["exit"] and (tp_hit or sl_hit):
