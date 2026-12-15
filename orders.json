@@ -26,7 +26,7 @@
     },
     "cum_high": 1405.72,
     "cum_low": 1400.37,
-    "last_price": 1402.67
+    "last_price": 1403.09
   },
   {
     "name": "ETH多",
@@ -55,7 +55,7 @@
     },
     "cum_high": 1405.72,
     "cum_low": 1400.37,
-    "last_price": 1402.68
+    "last_price": 1403.09
   },
   {
     "name": "BTC空",
@@ -79,13 +79,13 @@
     "sent": {
       "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
     },
-    "cum_high": 45934.4,
+    "cum_high": 45984.4,
     "cum_low": 45756.7,
-    "last_price": 45925.6
+    "last_price": 45949.4
   },
   {
     "name": "BTC多",
@@ -113,8 +113,8 @@
       "tp_pre": false,
       "exit": false
     },
-    "cum_high": 45960.0,
+    "cum_high": 45984.4,
     "cum_low": 45756.7,
-    "last_price": 45935.0
+    "last_price": 45952.0
   }
 ]
