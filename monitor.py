@@ -120,8 +120,14 @@ def process(o, last, low, high):
     sent = o["sent"]
     msgs = []
 
-    probe_stop = low if side == "long" else high
-    probe_tp = high if side == "long" else low
+    # 跨轮累计极值：记住自本单跟踪以来见过的最高/最低价，
+    # 避免插针那根 K 线滚出最近几根窗口后漏判止损/止盈
+    prev_ch, prev_cl = o.get("cum_high"), o.get("cum_low")
+    o["cum_high"] = max(prev_ch, high) if prev_ch is not None else high
+    o["cum_low"] = min(prev_cl, low) if prev_cl is not None else low
+
+    probe_stop = o["cum_low"] if side == "long" else o["cum_high"]
+    probe_tp = o["cum_high"] if side == "long" else o["cum_low"]
 
     pre_off = o.get("pre_offset", 5)
     probe_entry = high if side == "short" else low
@@ -173,7 +179,10 @@ def main():
             continue
         low = low if low is not None else last
         high = high if high is not None else last
+        before = (o.get("cum_high"), o.get("cum_low"))
         msgs = process(o, last, low, high)
+        if before != (o.get("cum_high"), o.get("cum_low")):
+            changed = True
         for k, p in msgs:
             if k == "_entry_silent":
                 o["sent"]["entry"] = True
