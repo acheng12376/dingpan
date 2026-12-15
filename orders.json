@@ -22,9 +22,15 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
-    "last_price": 1392.6
+    "last_price": 1392.6,
+    "closed": {
+      "at": "2026-12-15 20:39:55",
+      "price": 1411.86,
+      "result": "止损",
+      "reason": "exit_sl_silent_插针补判"
+    }
   },
   {
     "name": "ETH多",
@@ -77,9 +83,15 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
-    "last_price": 45546.5
+    "last_price": 45546.5,
+    "closed": {
+      "at": "2026-12-15 20:39:55",
+      "price": 46162.5,
+      "result": "止损",
+      "reason": "exit_sl_silent_插针补判"
+    }
   },
   {
     "name": "BTC多",
