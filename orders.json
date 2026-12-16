@@ -22,18 +22,9 @@
       "pre2": false,
       "entry": false,
       "tp_pre": false,
-      "exit": true,
-      "exit_tp": true
+      "exit": false
     },
-    "cum_high": 1411.62,
-    "cum_low": 1383.28,
-    "last_price": 1408.87,
-    "closed": {
-      "at": "2026-12-16 12:04:19",
-      "price": 1383.28,
-      "result": "止盈",
-      "reason": "exit_tp"
-    }
+    "last_price": 1408.87
   },
   {
     "name": "ETH多",
