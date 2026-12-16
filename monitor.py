@@ -85,7 +85,10 @@ def send(target, text):
 
 def send_order(o, text):
     targets = o.get("chats") or ["test"]
-    return any(send(t, text) for t in targets)
+    # 必须逐个发送：any(生成器) 会短路，第一个群成功后就不发第二个群，
+    # 导致 mute 群漏发。用列表推导先把所有群都发一遍。
+    results = [send(t, text) for t in targets]
+    return any(results)
 
 
 def fmt(v):
