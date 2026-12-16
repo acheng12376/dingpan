@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1407,
-    "stop": 1422,
+    "entry": 1415,
+    "stop": 1430,
     "tp": [
-      1389,
-      1382
+      1397,
+      1390
     ],
     "alert_no": 1,
     "chats": [
@@ -16,22 +16,12 @@
     ],
     "notify_entry": true,
     "pre_offset": 5,
-    "tp_pre_offset": 4,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
-      "tp_pre": true,
-      "exit": true
-    },
-    "cum_high": 1405.97,
-    "cum_low": 1387.37,
-    "last_price": 1389.86,
-    "closed": {
-      "at": "2026-12-15 22:13:27",
-      "price": 1387.37,
-      "result": "止盈",
-      "reason": "exit_tp_silent"
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
     }
   },
   {
@@ -39,11 +29,11 @@
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1393,
-    "stop": 1378,
+    "entry": 1363,
+    "stop": 1348,
     "tp": [
-      1411,
-      1420
+      1381,
+      1388
     ],
     "alert_no": 2,
     "chats": [
@@ -51,22 +41,12 @@
     ],
     "notify_entry": true,
     "pre_offset": 5,
-    "tp_pre_offset": 4,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true
-    },
-    "cum_high": 1405.97,
-    "cum_low": 1377.37,
-    "last_price": 1377.38,
-    "closed": {
-      "at": "2026-12-15 23:05:28",
-      "price": 1377.37,
-      "result": "止损",
-      "reason": "exit_sl_silent"
+      "exit": false
     }
   },
   {
@@ -74,11 +54,11 @@
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 45966,
-    "stop": 46416,
+    "entry": 45428,
+    "stop": 45878,
     "tp": [
-      45466,
-      45166
+      44928,
+      44628
     ],
     "alert_no": 5,
     "chats": [
@@ -86,23 +66,12 @@
     ],
     "notify_entry": true,
     "pre_offset": 100,
-    "tp_pre_offset": 100,
-    "tp_pre_style": "point",
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
-      "tp_pre": true,
-      "exit": true
-    },
-    "cum_high": 45984.4,
-    "cum_low": 45434.1,
-    "last_price": 45458.9,
-    "closed": {
-      "at": "2026-12-15 22:10:40",
-      "price": 45434.1,
-      "result": "止盈",
-      "reason": "exit_tp_silent"
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
     }
   },
   {
@@ -110,11 +79,11 @@
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 45343,
-    "stop": 44893,
+    "entry": 43796,
+    "stop": 43346,
     "tp": [
-      45843,
-      46143
+      44296,
+      44596
     ],
     "alert_no": 6,
     "chats": [
@@ -122,23 +91,12 @@
     ],
     "notify_entry": true,
     "pre_offset": 100,
-    "tp_pre_offset": 100,
-    "tp_pre_style": "point",
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
       "entry": false,
-      "tp_pre": true,
-      "exit": true
-    },
-    "cum_high": 45984.4,
-    "cum_low": 45414.9,
-    "last_price": 45476.0,
-    "closed": {
-      "at": "2026-12-15 22:11:23",
-      "price": 45984.4,
-      "result": "止盈",
-      "reason": "exit_tp_silent"
+      "tp_pre": false,
+      "exit": false
     }
   }
 ]
