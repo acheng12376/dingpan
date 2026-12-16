@@ -55,15 +55,15 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": false,
+      "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
     },
     "cum_high": 1411.62,
     "cum_low": 1383.28,
-    "last_price": 1397.34
+    "last_price": 1363.72
   },
   {
     "name": "BTC空",
@@ -92,7 +92,7 @@
     },
     "cum_high": 45222.0,
     "cum_low": 44467.9,
-    "last_price": 44476.9
+    "last_price": 43774.7
   },
   {
     "name": "BTC多",
@@ -113,14 +113,14 @@
     "notify_entry": true,
     "pre_offset": 100,
     "sent": {
-      "pre5": false,
+      "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
     },
     "cum_high": 45222.0,
     "cum_low": 44467.9,
-    "last_price": 44472.6
+    "last_price": 43778.7
   }
 ]
