@@ -118,15 +118,6 @@ def process(o, last, low, high):
     sent = o["sent"]
     msgs = []
 
-    # 跨轮累计极值：记住自本单跟踪以来见过的最高/最低价，
-    # 避免插针那根 K 线滚出最近几根窗口后漏判止损/止盈
-    prev_ch, prev_cl = o.get("cum_high"), o.get("cum_low")
-    o["cum_high"] = max(prev_ch, high) if prev_ch is not None else high
-    o["cum_low"] = min(prev_cl, low) if prev_cl is not None else low
-
-    probe_stop = o["cum_low"] if side == "long" else o["cum_high"]
-    probe_tp = o["cum_high"] if side == "long" else o["cum_low"]
-
     pre_off = o.get("pre_offset", 5)
     probe_entry = high if side == "short" else low
     near5 = (probe_entry >= entry - pre_off) if side == "short" else (probe_entry <= entry + pre_off)
@@ -149,6 +140,19 @@ def process(o, last, low, high):
         if line_hit:
             entered = True
             sent["entry"] = True
+
+    # 累计极值只从「真正进场」那一刻开始记，进场前的历史高低价不算本次止盈/止损。
+    # 这样插针兜底仍保留（进场后见过的最高/最低价都会记），但不会拿进场前的老价位误判出局。
+    if entered and not o.get("cum_armed"):
+        o["cum_high"] = high
+        o["cum_low"] = low
+        o["cum_armed"] = True
+    elif entered:
+        o["cum_high"] = max(o.get("cum_high", high), high)
+        o["cum_low"] = min(o.get("cum_low", low), low)
+
+    probe_stop = (o.get("cum_low", low) if side == "long" else o.get("cum_high", high))
+    probe_tp = (o.get("cum_high", high) if side == "long" else o.get("cum_low", low))
 
     tp_hit = any(probe_tp >= t if side == "long" else probe_tp <= t for t in tps)
     sl_hit = (probe_stop <= stop) if side == "long" else (probe_stop >= stop)
