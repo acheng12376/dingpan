@@ -60,7 +60,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1441.58
+    "last_price": 1441.7
   },
   {
     "name": "BTC空",
@@ -85,12 +85,19 @@
       "pre2": false,
       "entry": false,
       "tp_pre": false,
-      "exit": false
+      "exit": true,
+      "exit_tp": true
     },
-    "last_price": 45523.9,
+    "last_price": 45550.1,
     "cum_high": 45974.4,
-    "cum_low": 45523.2,
-    "cum_armed": true
+    "cum_low": 45501.7,
+    "cum_armed": true,
+    "closed": {
+      "at": "2026-12-17 21:03:20",
+      "price": 45501.7,
+      "result": "止盈",
+      "reason": "exit_tp"
+    }
   },
   {
     "name": "BTC多",
@@ -117,6 +124,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 45523.3
+    "last_price": 45557.1
   }
 ]
