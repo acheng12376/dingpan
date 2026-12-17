@@ -22,12 +22,18 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
     "last_price": 1440.69,
     "cum_high": 1442.45,
     "cum_low": 1412.17,
-    "cum_armed": true
+    "cum_armed": true,
+    "closed": {
+      "at": "2026-12-17 19:37:00",
+      "price": 1428,
+      "result": "保本",
+      "reason": "manual_beiben"
+    }
   },
   {
     "name": "ETH多",
