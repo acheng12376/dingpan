@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1428,
-    "stop": 1443,
+    "entry": 1533,
+    "stop": 1548,
     "tp": [
-      1410,
-      1403
+      1515,
+      1508
     ],
     "alert_no": 1,
     "chats": [
@@ -18,21 +18,11 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true
-    },
-    "last_price": 1440.69,
-    "cum_high": 1442.45,
-    "cum_low": 1412.17,
-    "cum_armed": true,
-    "closed": {
-      "at": "2026-12-17 19:37:00",
-      "price": 1428,
-      "result": "保本",
-      "reason": "manual_beiben"
+      "exit": false
     }
   },
   {
@@ -40,11 +30,11 @@
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1355,
-    "stop": 1340,
+    "entry": 1429,
+    "stop": 1414,
     "tp": [
-      1373,
-      1380
+      1447,
+      1454
     ],
     "alert_no": 2,
     "chats": [
@@ -59,19 +49,18 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1441.7
+    }
   },
   {
     "name": "BTC空",
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 46004,
-    "stop": 46454,
+    "entry": 47010,
+    "stop": 47460,
     "tp": [
-      45504,
-      45204
+      46510,
+      46210
     ],
     "alert_no": 5,
     "chats": [
@@ -81,22 +70,11 @@
     "notify_entry": true,
     "pre_offset": 100,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
       "entry": false,
       "tp_pre": false,
-      "exit": true,
-      "exit_tp": true
-    },
-    "last_price": 45550.1,
-    "cum_high": 45974.4,
-    "cum_low": 45501.7,
-    "cum_armed": true,
-    "closed": {
-      "at": "2026-12-17 21:03:20",
-      "price": 45501.7,
-      "result": "止盈",
-      "reason": "exit_tp"
+      "exit": false
     }
   },
   {
@@ -104,11 +82,11 @@
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 43453,
-    "stop": 43003,
+    "entry": 44316,
+    "stop": 43866,
     "tp": [
-      43953,
-      44253
+      44816,
+      45116
     ],
     "alert_no": 6,
     "chats": [
@@ -123,7 +101,6 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 45557.1
+    }
   }
 ]
