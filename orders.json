@@ -18,12 +18,13 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": false,
+      "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
-    }
+    },
+    "last_price": 1478.35
   },
   {
     "name": "ETH多",
@@ -49,7 +50,8 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    }
+    },
+    "last_price": 1479.31
   },
   {
     "name": "BTC空",
@@ -70,12 +72,13 @@
     "notify_entry": true,
     "pre_offset": 100,
     "sent": {
-      "pre5": false,
+      "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
-    }
+    },
+    "last_price": 45275.6
   },
   {
     "name": "BTC多",
@@ -101,6 +104,7 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    }
+    },
+    "last_price": 45324.1
   }
 ]
