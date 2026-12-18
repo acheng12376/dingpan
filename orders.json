@@ -86,9 +86,15 @@
       "pre2": false,
       "entry": false,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
-    "last_price": 45505.7
+    "last_price": 45505.7,
+    "closed": {
+      "at": "2026-12-19 00:40:00",
+      "price": 44710.1,
+      "result": "止盈",
+      "reason": "manual_tp"
+    }
   },
   {
     "name": "BTC多",
