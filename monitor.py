@@ -8,6 +8,7 @@
 """
 import os
 import json
+import time
 import requests
 from datetime import datetime, timezone, timedelta
 
@@ -46,7 +47,9 @@ def save_orders(orders):
 
 
 def fetch(symbol="ETH_USDT"):
-    last = low = high = None
+    """返回 (last, klines)。klines=[(t秒, high, low), ...]，按时间升序。"""
+    last = None
+    klines = []
     try:
         r = requests.get(GATE_TICKER, params={"contract": symbol}, timeout=10)
         r.raise_for_status()
@@ -54,18 +57,15 @@ def fetch(symbol="ETH_USDT"):
     except Exception as e:
         print("ticker失败:", e)
     try:
-        # 取近 3 根 1 分钟 K 线（约 2-3 分钟窗口）：价格在点位附近前后差 1-2 分钟的波动也能捕捉，播报不必卡准某一分钟
+        # 近 3 根 1 分钟 K 线，带时间戳。进场提醒用其 high/low 兜底插针；
+        # 出局判断则只取「进场时刻之后」的 K 线，排除进场前的老价位。
         r2 = requests.get(GATE_KLINE, params={"contract": symbol, "interval": "1m", "limit": 3}, timeout=10)
         r2.raise_for_status()
-        ks = r2.json()
-        if ks:
-            low = min(float(k["l"]) for k in ks)
-            high = max(float(k["h"]) for k in ks)
+        for k in r2.json():
+            klines.append((int(k["t"]), float(k["h"]), float(k["l"])))
     except Exception as e:
         print("kline失败:", e)
-    if last is None and (low is not None or high is not None):
-        last = low or high
-    return last, low, high
+    return last, klines
 
 
 def send(target, text):
@@ -113,7 +113,7 @@ def build_msg(o, key, price):
     return ""
 
 
-def process(o, last, low, high):
+def process(o, last, low, high, klines):
     side = o["side"]
     entry = o["entry"]
     stop = o["stop"]
@@ -144,18 +144,27 @@ def process(o, last, low, high):
             entered = True
             sent["entry"] = True
 
-    # 累计极值只从「真正进场」那一刻开始记，进场前的历史高低价不算本次止盈/止损。
-    # 这样插针兜底仍保留（进场后见过的最高/最低价都会记），但不会拿进场前的老价位误判出局。
+    # 【关键修复】出局判断只认「真正进场之后」新产生的价位，绝不用进场前 2-3 分钟
+    # K 线窗口里的老极值。否则像 ETH空：进场前老低点 1459 会被当成进场后的价位，
+    # 一进场就误判止盈。
+    # - armed 那一刻：cum 起点用实时价 last（≈进场价），不用窗口 high/low；
+    # - 记录进场时刻 entry_ts（最新一根 K 线的秒级时间戳）；
+    # - 之后每轮：只累计时间戳 >= entry_ts 的 K 线极值（进场所在分钟及之后），
+    #   进场前的老 K 线一律排除。
     if entered and not o.get("cum_armed"):
-        o["cum_high"] = high
-        o["cum_low"] = low
+        o["cum_high"] = last
+        o["cum_low"] = last
+        o["entry_ts"] = max((k[0] for k in klines), default=int(time.time()))
         o["cum_armed"] = True
     elif entered:
-        o["cum_high"] = max(o.get("cum_high", high), high)
-        o["cum_low"] = min(o.get("cum_low", low), low)
+        ets = o.get("entry_ts", 0)
+        fresh = [k for k in klines if k[0] >= ets]
+        if fresh:
+            o["cum_high"] = max(o.get("cum_high", last), max(k[1] for k in fresh))
+            o["cum_low"] = min(o.get("cum_low", last), min(k[2] for k in fresh))
 
-    probe_stop = (o.get("cum_low", low) if side == "long" else o.get("cum_high", high))
-    probe_tp = (o.get("cum_high", high) if side == "long" else o.get("cum_low", low))
+    probe_stop = (o.get("cum_low", last) if side == "long" else o.get("cum_high", last))
+    probe_tp = (o.get("cum_high", last) if side == "long" else o.get("cum_low", last))
 
     tp_hit = any(probe_tp >= t if side == "long" else probe_tp <= t for t in tps)
     sl_hit = (probe_stop <= stop) if side == "long" else (probe_stop >= stop)
@@ -179,13 +188,13 @@ def main():
         if o.get("closed"):
             continue
         symbol = o.get("symbol", "ETH_USDT")
-        last, low, high = fetch(symbol)
+        last, klines = fetch(symbol)
         if last is None:
             continue
-        low = low if low is not None else last
-        high = high if high is not None else last
+        low = min(k[2] for k in klines) if klines else last
+        high = max(k[1] for k in klines) if klines else last
         before = (o.get("cum_high"), o.get("cum_low"))
-        msgs = process(o, last, low, high)
+        msgs = process(o, last, low, high, klines)
         if before != (o.get("cum_high"), o.get("cum_low")):
             changed = True
         for k, p in msgs:
