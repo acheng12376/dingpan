@@ -109,7 +109,7 @@ def build_msg(o, key, price):
         won = key == "exit_tp"
         word = "止盈" if won else "止损"
         title = ("单%s  已%s" % (no, word)) if no else ("已" + word)
-        return "%s\n%s %s｜%s出局" % (title, sym, fmt(price), word)
+        return "%s\n%s %s｜%s出局 （尾仓自行把控）" % (title, sym, fmt(price), word)
     return ""
 
 
