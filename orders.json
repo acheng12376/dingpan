@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1533,
-    "stop": 1548,
+    "entry": 1495,
+    "stop": 1510,
     "tp": [
-      1515,
-      1508
+      1477,
+      1470
     ],
     "alert_no": 1,
     "chats": [
@@ -23,19 +23,18 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1449.18
+    }
   },
   {
     "name": "ETH多",
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1429,
-    "stop": 1414,
+    "entry": 1405,
+    "stop": 1390,
     "tp": [
-      1447,
-      1454
+      1423,
+      1430
     ],
     "alert_no": 2,
     "chats": [
@@ -45,22 +44,11 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true,
-      "exit_tp": true
-    },
-    "last_price": 1448.95,
-    "cum_high": 1449.26,
-    "cum_low": 1424.96,
-    "cum_armed": true,
-    "closed": {
-      "at": "2026-12-18 08:03:21",
-      "price": 1449.26,
-      "result": "止盈",
-      "reason": "exit_tp"
+      "exit": false
     }
   },
   {
@@ -68,11 +56,11 @@
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 47010,
-    "stop": 47460,
+    "entry": 46762,
+    "stop": 47212,
     "tp": [
-      46510,
-      46210
+      46262,
+      45962
     ],
     "alert_no": 5,
     "chats": [
@@ -87,19 +75,18 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 45092.2
+    }
   },
   {
     "name": "BTC多",
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 44316,
-    "stop": 43866,
+    "entry": 43868,
+    "stop": 43418,
     "tp": [
-      44816,
-      45116
+      44368,
+      44668
     ],
     "alert_no": 6,
     "chats": [
@@ -114,7 +101,6 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 45072.5
+    }
   }
 ]
