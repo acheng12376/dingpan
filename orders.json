@@ -103,11 +103,17 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
     "last_price": 43833.5,
     "cum_high": 44186.6,
     "cum_low": 43810.0,
-    "cum_armed": true
+    "cum_armed": true,
+    "closed": {
+      "at": "2026-12-18 22:02:00",
+      "price": 44026,
+      "result": "止盈",
+      "reason": "manual_tp"
+    }
   }
 ]
