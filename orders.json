@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1507,
-    "stop": 1522,
+    "entry": 1545,
+    "stop": 1560,
     "tp": [
-      1489,
-      1482
+      1527,
+      1520
     ],
     "alert_no": 1,
     "chats": [
@@ -18,22 +18,11 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true
-    },
-    "last_price": 1493.73,
-    "cum_high": 1504.36,
-    "cum_low": 1491.72,
-    "entry_ts": 1797611340,
-    "cum_armed": true,
-    "closed": {
-      "at": "2026-12-19 00:35:00",
-      "price": 1493.73,
-      "result": "自行出局",
-      "reason": "manual_self_exit"
+      "exit": false
     }
   },
   {
@@ -41,11 +30,11 @@
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1405,
-    "stop": 1390,
+    "entry": 1442,
+    "stop": 1427,
     "tp": [
-      1423,
-      1430
+      1460,
+      1467
     ],
     "alert_no": 2,
     "chats": [
@@ -60,19 +49,18 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1493.32
+    }
   },
   {
     "name": "BTC空",
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 46288,
-    "stop": 46738,
+    "entry": 46988,
+    "stop": 47438,
     "tp": [
-      45788,
-      45488
+      46488,
+      46188
     ],
     "alert_no": 5,
     "chats": [
@@ -86,14 +74,7 @@
       "pre2": false,
       "entry": false,
       "tp_pre": false,
-      "exit": true
-    },
-    "last_price": 45505.7,
-    "closed": {
-      "at": "2026-12-19 00:40:00",
-      "price": 44710.1,
-      "result": "止盈",
-      "reason": "manual_tp"
+      "exit": false
     }
   },
   {
@@ -101,11 +82,11 @@
     "code": "B2",
     "symbol": "BTC_USDT",
     "side": "long",
-    "entry": 43391,
-    "stop": 42941,
+    "entry": 44129,
+    "stop": 43679,
     "tp": [
-      43891,
-      44191
+      44629,
+      44929
     ],
     "alert_no": 6,
     "chats": [
@@ -120,7 +101,6 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 45500.1
+    }
   }
 ]
