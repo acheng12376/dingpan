@@ -22,13 +22,19 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
     "last_price": 1563.65,
     "cum_high": 1573.49,
     "cum_low": 1562.28,
     "entry_ts": 1797772260,
-    "cum_armed": true
+    "cum_armed": true,
+    "closed": {
+      "at": "2026-12-20 21:17:00",
+      "price": 1563.65,
+      "result": "手动通知",
+      "reason": "user_manual_notify"
+    }
   },
   {
     "name": "ETH多",
