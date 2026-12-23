@@ -129,7 +129,7 @@ def build_msg(o, key, price):
         diff = abs(price - entry)
         near = "2" if sym == "ETH" else "50"
         direction = "买空" if o.get("side") == "short" else "买多"
-        title = ("单%s  现价%s快到进场点位 %s" % (no, fmt(price), direction)) if no else ("现价%s快到进场点位 %s" % (fmt(price), direction))
+        title = ("单%s  %s 现价%s快到进场点位" % (no, direction, fmt(price))) if no else ("%s 现价%s快到进场点位" % (direction, fmt(price)))
         return "%s\n差%.0f点（附近%s可以分批买进）激进可提前买入" % (title, diff, near)
     if key == "exit_tp":
         title = ("单%s  到达目标位置附近" % no) if no else "到达目标位置附近"
