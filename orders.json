@@ -22,9 +22,15 @@
       "pre2": false,
       "entry": false,
       "tp_pre": false,
-      "exit": false
+      "exit": true
     },
-    "last_price": 1494.81
+    "last_price": 1494.81,
+    "closed": {
+      "at": "2026-12-23 22:47:00",
+      "price": 1497,
+      "result": "提前减仓保本",
+      "reason": "manual_reduce_beiben"
+    }
   },
   {
     "name": "ETH多",
