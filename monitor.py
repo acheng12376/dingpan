@@ -112,13 +112,8 @@ def send_wechat(text):
 
 
 def send_order(o, text):
-    targets = o.get("chats") or ["test"]
-    # 必须逐个发送：any(生成器) 会短路，第一个群成功后就不发第二个群，
-    # 导致 mute 群漏发。用列表推导先把所有群都发一遍。
-    results = [send(t, text) for t in targets]
-    # 同步一份到微信群组（组内所有朋友一起收到）
-    send_wechat(text)
-    return any(results)
+    # 2026-12-24 起：只发微信群组，SafeW 测试群/禁言群不再发
+    return send_wechat(text)
 
 
 def fmt(v):
