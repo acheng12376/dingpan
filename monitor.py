@@ -128,13 +128,14 @@ def build_msg(o, key, price):
     if key == "pre5":
         diff = abs(price - entry)
         near = "2" if sym == "ETH" else "50"
-        title = ("单%s  现价%s快到进场点位" % (no, fmt(price))) if no else ("现价%s快到进场点位" % fmt(price))
+        direction = "买空" if o.get("side") == "short" else "买多"
+        title = ("单%s  现价%s快到进场点位 %s" % (no, fmt(price), direction)) if no else ("现价%s快到进场点位 %s" % (fmt(price), direction))
         return "%s\n差%.0f点（附近%s可以分批买进）激进可提前买入" % (title, diff, near)
-    if key in ("exit_tp", "exit_sl"):
-        won = key == "exit_tp"
-        word = "止盈" if won else "止损"
-        title = ("单%s  已%s" % (no, word)) if no else ("已" + word)
-        return "%s\n%s %s｜%s出局 （尾仓自行把控）" % (title, sym, fmt(price), word)
+    if key == "exit_tp":
+        title = ("单%s  到达目标位置附近" % no) if no else "到达目标位置附近"
+        return "%s\n%s ｜分批出局 （尾仓自行把控）" % (title, sym)
+    if key == "exit_sl":
+        return ("单%s  已止损" % no) if no else "已止损"
     return ""
 
 
