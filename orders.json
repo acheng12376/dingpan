@@ -20,12 +20,12 @@
     "sent": {
       "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 46988.9,
-    "cum_high": 46990.0,
+    "last_price": 46978.5,
+    "cum_high": 47067.0,
     "cum_low": 46708.3,
     "entry_ts": 1798044720,
     "cum_armed": true
@@ -55,6 +55,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 46990.0
+    "last_price": 46978.5
   }
 ]
