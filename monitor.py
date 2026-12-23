@@ -18,6 +18,10 @@ STATE = os.path.join(BASE, "orders.json")
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 API_BASE = "https://api.safew.bot/bot"
 CHATS = {"test": 10000932930, "mute": 10000846411}
+# 微信同步（PushPlus 群组）：SafeW 两群照常发，另同步一份到微信群组
+PUSHPLUS_TOKEN = os.environ.get("PUSHPLUS_TOKEN", "d1c6ad6463af4f00a40f2d73d677460a")
+PUSHPLUS_TOPIC = os.environ.get("PUSHPLUS_TOPIC", "dingpan2026a")
+PUSHPLUS_API = "https://www.pushplus.plus/send"
 GATE_TICKER = "https://api.gateio.ws/api/v4/futures/usdt/tickers"
 GATE_KLINE = "https://api.gateio.ws/api/v4/futures/usdt/candlesticks"
 NO_EMOJI = {1: "1️⃣", 2: "2️⃣", 3: "3️⃣", 4: "4️⃣", 5: "5️⃣", 6: "6️⃣", 7: "7️⃣", 8: "8️⃣"}
@@ -83,11 +87,37 @@ def send(target, text):
         return False
 
 
+def send_wechat(text):
+    """同步一份到 PushPlus 微信群组，失败不影响 SafeW 主通道。"""
+    if not PUSHPLUS_TOKEN or not PUSHPLUS_TOPIC:
+        return False
+    try:
+        title = text.splitlines()[0] if text else "盯盘提醒"
+        r = requests.post(PUSHPLUS_API, json={
+            "token": PUSHPLUS_TOKEN,
+            "title": title,
+            "content": text,
+            "template": "txt",
+            "channel": "wechat",
+            "topic": PUSHPLUS_TOPIC,
+        }, timeout=20)
+        data = r.json()
+        if data.get("code") != 200:
+            print("微信同步失败:", data)
+            return False
+        return True
+    except Exception as e:
+        print("微信同步异常:", e)
+        return False
+
+
 def send_order(o, text):
     targets = o.get("chats") or ["test"]
     # 必须逐个发送：any(生成器) 会短路，第一个群成功后就不发第二个群，
     # 导致 mute 群漏发。用列表推导先把所有群都发一遍。
     results = [send(t, text) for t in targets]
+    # 同步一份到微信群组（组内所有朋友一起收到）
+    send_wechat(text)
     return any(results)
 
 
