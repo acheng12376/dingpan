@@ -24,8 +24,8 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 47134.9,
-    "cum_high": 47141.3,
+    "last_price": 47151.1,
+    "cum_high": 47191.6,
     "cum_low": 46708.3,
     "entry_ts": 1798044720,
     "cum_armed": true
@@ -55,6 +55,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 47130.6
+    "last_price": 47151.1
   }
 ]
