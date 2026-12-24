@@ -112,8 +112,11 @@ def send_wechat(text):
 
 
 def send_order(o, text):
-    # 2026-12-24 起：只发微信群组，SafeW 测试群/禁言群不再发
-    return send_wechat(text)
+    # 到期提醒：微信群组 + SafeW 测试群/禁言群同时发（逐条发，避免短路漏发）
+    results = [send_wechat(text)]
+    for chat in ("test", "mute"):
+        results.append(send(chat, text))
+    return any(results)
 
 
 def fmt(v):
