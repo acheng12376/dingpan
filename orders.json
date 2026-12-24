@@ -22,13 +22,20 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true,
+      "exit_sl": true
     },
-    "last_price": 47379.8,
-    "cum_high": 47398.6,
+    "last_price": 47369.1,
+    "cum_high": 47476.3,
     "cum_low": 46708.3,
     "entry_ts": 1798044720,
-    "cum_armed": true
+    "cum_armed": true,
+    "closed": {
+      "at": "2026-12-24 13:26:36",
+      "price": 47476.3,
+      "result": "止损",
+      "reason": "exit_sl"
+    }
   },
   {
     "name": "BTC多",
@@ -55,6 +62,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 47379.9
+    "last_price": 47375.8
   }
 ]
