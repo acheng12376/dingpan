@@ -1,67 +1,28 @@
 [
   {
-    "name": "BTC空",
-    "code": "B1",
-    "symbol": "BTC_USDT",
+    "name": "ETH空",
+    "code": "E1",
+    "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 47024,
-    "stop": 47474,
+    "entry": 1572,
+    "stop": 1587,
     "tp": [
-      46524,
-      46224
+      1554,
+      1547
     ],
-    "alert_no": 5,
+    "alert_no": 1,
     "chats": [
       "test",
       "mute"
     ],
     "notify_entry": true,
-    "pre_offset": 100,
-    "sent": {
-      "pre5": true,
-      "pre2": false,
-      "entry": true,
-      "tp_pre": false,
-      "exit": true,
-      "exit_sl": true
-    },
-    "last_price": 47369.1,
-    "cum_high": 47476.3,
-    "cum_low": 46708.3,
-    "entry_ts": 1798044720,
-    "cum_armed": true,
-    "closed": {
-      "at": "2026-12-24 13:26:36",
-      "price": 47476.3,
-      "result": "止损",
-      "reason": "exit_sl"
-    }
-  },
-  {
-    "name": "BTC多",
-    "code": "B2",
-    "symbol": "BTC_USDT",
-    "side": "long",
-    "entry": 46373,
-    "stop": 45923,
-    "tp": [
-      46873,
-      47173
-    ],
-    "alert_no": 6,
-    "chats": [
-      "test",
-      "mute"
-    ],
-    "notify_entry": true,
-    "pre_offset": 100,
+    "pre_offset": 5,
     "sent": {
       "pre5": false,
       "pre2": false,
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 47375.8
+    }
   }
 ]
