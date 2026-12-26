@@ -24,9 +24,9 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1585.35,
+    "last_price": 1583.65,
     "cum_high": 1587.33,
-    "cum_low": 1583.99,
+    "cum_low": 1583.5,
     "entry_ts": 1798308360,
     "cum_armed": true
   },
@@ -55,7 +55,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1585.35
+    "last_price": 1583.65
   },
   {
     "name": "BTC空",
@@ -82,7 +82,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 49606.8
+    "last_price": 49554.1
   },
   {
     "name": "BTC多",
@@ -109,6 +109,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 49609.1
+    "last_price": 49550.1
   }
 ]
