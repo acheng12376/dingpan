@@ -62,7 +62,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1576.46
+    "last_price": 1597.0
   },
   {
     "name": "BTC空",
@@ -83,13 +83,13 @@
     "notify_entry": true,
     "pre_offset": 100,
     "sent": {
-      "pre5": false,
+      "pre5": true,
       "pre2": false,
       "entry": false,
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 49397.1
+    "last_price": 49739.6
   },
   {
     "name": "BTC多",
@@ -116,6 +116,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 49400.0
+    "last_price": 49750.0
   }
 ]
