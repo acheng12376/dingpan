@@ -18,12 +18,13 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": false,
+      "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
-    }
+    },
+    "last_price": 1532.88
   },
   {
     "name": "BTC多",
@@ -49,6 +50,7 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    }
+    },
+    "last_price": 47883.7
   }
 ]
