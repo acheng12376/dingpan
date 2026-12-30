@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "name": "BTC空",
+    "code": "B1",
+    "symbol": "BTC_USDT",
+    "side": "short",
+    "entry": 49178,
+    "stop": 49628,
+    "tp": [
+      48678,
+      48378
+    ],
+    "alert_no": 5,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 100,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  }
+]
