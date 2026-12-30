@@ -4,11 +4,11 @@
     "code": "B1",
     "symbol": "BTC_USDT",
     "side": "short",
-    "entry": 49178,
-    "stop": 49628,
+    "entry": 49520,
+    "stop": 49970,
     "tp": [
-      48678,
-      48378
+      49020,
+      48720
     ],
     "alert_no": 5,
     "chats": [
