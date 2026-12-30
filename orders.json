@@ -54,37 +54,6 @@
     "last_price": 1585.05
   },
   {
-    "name": "BTC空",
-    "code": "B1",
-    "symbol": "BTC_USDT",
-    "side": "short",
-    "entry": 49539,
-    "stop": 49989,
-    "tp": [
-      49039,
-      48739
-    ],
-    "alert_no": 5,
-    "chats": [
-      "test",
-      "mute"
-    ],
-    "notify_entry": true,
-    "pre_offset": 100,
-    "sent": {
-      "pre5": true,
-      "pre2": false,
-      "entry": true,
-      "tp_pre": false,
-      "exit": false
-    },
-    "last_price": 49485.3,
-    "cum_high": 49879.6,
-    "cum_low": 49476.0,
-    "entry_ts": 1798668720,
-    "cum_armed": true
-  },
-  {
     "name": "BTC多",
     "code": "B2",
     "symbol": "BTC_USDT",
