@@ -1,36 +1,5 @@
 [
   {
-    "name": "ETH空",
-    "code": "E1",
-    "symbol": "ETH_USDT",
-    "side": "short",
-    "entry": 1608,
-    "stop": 1623,
-    "tp": [
-      1590,
-      1583
-    ],
-    "alert_no": 1,
-    "chats": [
-      "test",
-      "mute"
-    ],
-    "notify_entry": true,
-    "pre_offset": 5,
-    "sent": {
-      "pre5": true,
-      "pre2": false,
-      "entry": true,
-      "tp_pre": false,
-      "exit": false
-    },
-    "last_price": 1615.5,
-    "cum_high": 1617.99,
-    "cum_low": 1598.92,
-    "entry_ts": 1798676340,
-    "cum_armed": true
-  },
-  {
     "name": "ETH多",
     "code": "E2",
     "symbol": "ETH_USDT",
