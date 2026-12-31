@@ -20,12 +20,12 @@
     "sent": {
       "pre5": true,
       "pre2": false,
-      "entry": false,
+      "entry": true,
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1600.01,
-    "cum_high": 1602.26,
+    "last_price": 1604.6,
+    "cum_high": 1607.94,
     "cum_low": 1598.92,
     "entry_ts": 1798676340,
     "cum_armed": true
@@ -55,7 +55,7 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1600.0
+    "last_price": 1604.6
   },
   {
     "name": "BTC多",
@@ -82,6 +82,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 50187.7
+    "last_price": 50430.7
   }
 ]
