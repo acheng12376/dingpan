@@ -4,11 +4,11 @@
     "code": "E1",
     "symbol": "ETH_USDT",
     "side": "short",
-    "entry": 1626,
-    "stop": 1641,
+    "entry": 1642,
+    "stop": 1657,
     "tp": [
-      1608,
-      1601
+      1624,
+      1617
     ],
     "alert_no": 1,
     "chats": [
@@ -18,23 +18,11 @@
     "notify_entry": true,
     "pre_offset": 5,
     "sent": {
-      "pre5": true,
+      "pre5": false,
       "pre2": false,
-      "entry": true,
+      "entry": false,
       "tp_pre": false,
-      "exit": true,
-      "exit_tp": true
-    },
-    "last_price": 1604.4,
-    "cum_high": 1626.37,
-    "cum_low": 1603.34,
-    "entry_ts": 1798801260,
-    "cum_armed": true,
-    "closed": {
-      "at": "2027-01-01 22:34:37",
-      "price": 1603.34,
-      "result": "止盈",
-      "reason": "exit_tp"
+      "exit": false
     }
   },
   {
@@ -42,11 +30,11 @@
     "code": "E2",
     "symbol": "ETH_USDT",
     "side": "long",
-    "entry": 1567,
-    "stop": 1552,
+    "entry": 1572,
+    "stop": 1557,
     "tp": [
-      1585,
-      1592
+      1590,
+      1597
     ],
     "alert_no": 2,
     "chats": [
@@ -61,7 +49,58 @@
       "entry": false,
       "tp_pre": false,
       "exit": false
-    },
-    "last_price": 1603.45
+    }
+  },
+  {
+    "name": "BTC空",
+    "code": "B1",
+    "symbol": "BTC_USDT",
+    "side": "short",
+    "entry": 50202,
+    "stop": 50652,
+    "tp": [
+      49702,
+      49402
+    ],
+    "alert_no": 5,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 100,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  },
+  {
+    "name": "BTC多",
+    "code": "B2",
+    "symbol": "BTC_USDT",
+    "side": "long",
+    "entry": 48262,
+    "stop": 47812,
+    "tp": [
+      48762,
+      49062
+    ],
+    "alert_no": 6,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 100,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
   }
 ]
