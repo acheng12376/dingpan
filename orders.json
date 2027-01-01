@@ -22,13 +22,20 @@
       "pre2": false,
       "entry": true,
       "tp_pre": false,
-      "exit": false
+      "exit": true,
+      "exit_tp": true
     },
-    "last_price": 1625.49,
+    "last_price": 1604.4,
     "cum_high": 1626.37,
-    "cum_low": 1609.49,
+    "cum_low": 1603.34,
     "entry_ts": 1798801260,
-    "cum_armed": true
+    "cum_armed": true,
+    "closed": {
+      "at": "2027-01-01 22:34:37",
+      "price": 1603.34,
+      "result": "止盈",
+      "reason": "exit_tp"
+    }
   },
   {
     "name": "ETH多",
@@ -55,6 +62,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1625.43
+    "last_price": 1603.45
   }
 ]
