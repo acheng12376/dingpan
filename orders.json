@@ -24,7 +24,11 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1619.47
+    "last_price": 1619.13,
+    "cum_high": 1619.13,
+    "cum_low": 1619.13,
+    "entry_ts": 1798801260,
+    "cum_armed": true
   },
   {
     "name": "ETH多",
@@ -51,6 +55,6 @@
       "tp_pre": false,
       "exit": false
     },
-    "last_price": 1619.31
+    "last_price": 1619.16
   }
 ]
