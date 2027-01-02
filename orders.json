@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "name": "ETH空",
+    "code": "E1",
+    "symbol": "ETH_USDT",
+    "side": "short",
+    "entry": 1576,
+    "stop": 1591,
+    "tp": [
+      1558,
+      1551
+    ],
+    "alert_no": 1,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 5,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  },
+  {
+    "name": "ETH多",
+    "code": "E2",
+    "symbol": "ETH_USDT",
+    "side": "long",
+    "entry": 1505,
+    "stop": 1490,
+    "tp": [
+      1523,
+      1530
+    ],
+    "alert_no": 2,
+    "chats": [
+      "test",
+      "mute"
+    ],
+    "notify_entry": true,
+    "pre_offset": 5,
+    "sent": {
+      "pre5": false,
+      "pre2": false,
+      "entry": false,
+      "tp_pre": false,
+      "exit": false
+    }
+  }
+]
